@@ -273,6 +273,12 @@ describe('CardSortingImportDialog', () => {
       'title,description\nNavigation,"Unclosed\nSearch,",Find content"\nDetails,Other',
       ['Navigation', 'Search', 'Details'],
     ],
+    [
+      'CSV with bare CR record separators and a multiline description',
+      'cards.csv',
+      'title,description\rNavigation,"Top navigation\rmobile menu"\rSearch,Find content',
+      ['Navigation', 'Search'],
+    ],
   ])(
     'uses the %s parser for file-picker uploads',
     async (_format, name, text, titles, type = 'card') => {

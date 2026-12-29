@@ -133,7 +133,9 @@ export function normalizeImportFileText(text, filename = '') {
   const raw = String(text || '')
   if (!filename.toLowerCase().endsWith('.csv')) return raw
 
-  const values = splitCsvRecords(raw.replace(/^\uFEFF/, '')).map((record) =>
+  // Bare CR and CRLF both end a record; the splitter only recognises LF.
+  const normalized = raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
+  const values = splitCsvRecords(normalized).map((record) =>
     // The dialog passes one title per line to its preview and deduplication.
     extractFirstCsvCell(record).replace(/\r?\n/g, ' '),
   )
